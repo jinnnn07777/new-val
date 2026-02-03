@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Bhoomi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(to bottom,#ffe6ee,#ffd6e8);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  cursor:none;
+}
+
+.page{
+  display:none;
+  text-align:center;
+  padding:30px;
+  max-width:520px;
+  animation:fadeIn .8s ease;
+}
+
+.page.active{display:block;}
+
+.page.scrollable{
+  max-height:90vh;
+  overflow-y:auto;
+  padding-bottom:40px;
+}
+
+.page.scrollable button{
+  position:sticky;
+  bottom:10px;
+}
+
+h1,h2{color:#ff4d6d;margin-bottom:15px;}
+p{color:#555;}
+
+button{
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{transform:scale(1.08);}
+
+/* Letter */
+.letter{
+  background:#fff8f0;
+  padding:28px;
+  border-radius:14px;
+  border:2px solid #f3c4d6;
+  font-family:'Great Vibes',cursive;
+  font-size:26px;
+  color:#b03060;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  animation:slideUp 1s ease;
+}
+
+/* Final image */
+.love-pic{
+  width:220px;
+  border-radius:18px;
+  margin:20px auto;
+  box-shadow:0 14px 35px rgba(0,0,0,.25);
+  animation:celebratePic 1.4s ease forwards;
+}
+
+/* Proper Valentine GIF size */
+.valentine-gif{
+  width:160px;
+  margin:15px auto;
+}
+
+/* Glitter cursor */
+.sparkle{
+  position:fixed;
+  pointer-events:none;
+  font-size:14px;
+  animation:fadeOut .8s linear forwards;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 6s linear infinite;
+  opacity:.8;
+}
+
+/* Crackers / fireworks */
+.cracker{
+  position:fixed;
+  font-size:22px;
+  animation:burst 1.2s ease forwards;
+}
+
+/* Disclaimer */
+.disclaimer{
+  position:fixed;
+  bottom:8px;
+  left:10px;
+  font-size:11px;
+  color:#555;
+  opacity:.7;
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.95);}
+  to{opacity:1;transform:scale(1);}
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes celebratePic{
+  0%{transform:scale(.3);opacity:0;}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);opacity:1;}
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+@keyframes burst{
+  to{transform:translateY(-100px) scale(1.8);opacity:0;}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;transform:scale(2);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey Bhoomi 💖</h1>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <p>Are you ready to open something special? 🐼</p>
+  <button onclick="goTo('page2')">Go 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>I have a letter for you 💕</h2>
+  <img src="https://media.giphy.com/media/LHZyixOnHwDDy/giphy.gif">
+  <p>Are you ready to read it?</p>
+  <button onclick="goTo('page3')">Yes 💖</button>
+  <button onclick="alert('No skipping 😤 click YES 💕')">No 😶</button>
+</div>
+
+<!-- PAGE 3 LETTER -->
+<div class="page scrollable" id="page3">
+  <h2>💌 For Bhoomi 💌</h2>
+  <div class="letter">
+    From the day we became friends 💫,<br><br>
+    I always wished, silently and deeply, that one day you would be with me forever 💖.<br><br>
+    And now, Bhoomi 🥺✨, looking at where we are today,<br>
+    I feel nothing but gratitude for having you in my life as my girlfriend 💕.<br><br>
+    I am proud of who you are 🌸,<br>
+    grateful for your presence 💗,<br>
+    and thankful for every smile, laugh, and little moment you give me 🥰.<br><br>
+    I hope this letter wraps you in love 💞,<br>
+    the same way my heart wraps around you every day 🤍.<br><br>
+    I loveeeeeeeeeeeee youuuuuuuuu 😘❤️❤️❤️<br>
+    more than words can ever explain 💫
+  </div>
+  <button onclick="goTo('page4')">Continue 💕</button>
+</div>
+
+<!-- PAGE 4 QUESTION -->
+<div class="page" id="page4">
+  <h1>Will you be my Valentine, Bhoomi? 💘</h1>
+  <img class="valentine-gif" src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+  <br>
+  <button onclick="yesClicked()">Yes 💕</button>
+  <button onclick="noClicked(this)">No 🙄</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page scrollable" id="page5">
+  <h1>YESSSSS 😭💖</h1>
+
+  <img src="cropped_love.jpg" class="love-pic">
+
+  <h2>I knew ittt Bhoomi 😘</h2>
+
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+  <p>We are celebrating this forever 🥳💋</p>
+
+  <div class="disclaimer">
+    This page has been created by the TRIBAL CHIEF. Not copied. My own idea built using my bro ChatGPT.
+  </div>
+</div>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+// YES celebration: crackers + kisses
+function yesClicked(){
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="cracker";
+    c.innerHTML=["🎆","🎇","💋","✨"][Math.floor(Math.random()*4)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.top=Math.random()*80+"vh";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1200);
+  }
+  goTo('page5');
+}
+
+// NO button troll
+function noClicked(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*70+"%";
+  btn.style.top=Math.random()*70+"%";
+}
+
+// Glitter cursor
+document.addEventListener("mousemove",e=>{
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.innerHTML="✨";
+  s.style.left=e.pageX+"px";
+  s.style.top=e.pageY+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),800);
+});
+</script>
+
+</body>
+</html>
